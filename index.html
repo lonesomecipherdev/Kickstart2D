@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kickstart2D — Unity 6 2D Diagnostics &amp; Workflow Toolkit</title>
+  <meta name="description" content="Open-source Unity 6 2D Editor Toolkit with 26 deterministic diagnostics, in-place sprite & animation tools, Play-Mode tweaks saver, Fast Play Mode, and right-click scene utilities." />
+  <meta property="og:title" content="Kickstart2D — Unity 6 2D Diagnostics & Workflow Toolkit" />
+  <meta property="og:description" content="26 deterministic 2D checks, in-place sprite tools, and persistent Play-Mode tweaks—with zero build overhead." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161d18'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%236B8E73' stroke-opacity='0.6' stroke-width='1.5'/%3E%3Crect x='8' y='7.5' width='3.8' height='17' rx='1.5' fill='%23ECF0ED'/%3E%3Cpath d='M13.5 16L20.8 8.3C21.5 7.6 22.7 7.6 23.4 8.3C24 9 24 10.1 23.3 10.8L18.4 16L23.3 21.2C24 21.9 24 23 23.4 23.7C22.7 24.4 21.5 24.4 20.8 23.7L13.5 16Z' fill='%238FAD95'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#0e100f',
+            surface: '#151816',
+            card: '#1a1d1b',
+            sage: {
+              DEFAULT: '#6B8E73',
+              light: '#8FAD95',
+              dark: '#4A6952'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="selection:bg-sage/30 selection:text-white">
+  <div class="top-glow" aria-hidden="true"></div>
+
+  <!-- Floating Navigation Bar -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4 flex justify-center pointer-events-none">
+    <nav class="pointer-events-auto flex items-center justify-between gap-3 sm:gap-5 px-4 py-2 rounded-full bg-[#141715]/90 backdrop-blur-xl border border-white/10 shadow-[0_14px_38px_-12px_rgba(0,0,0,0.85)]">
+      <a href="#top" class="flex items-center gap-2.5 pr-1 group">
+        <!-- Custom Geometric K + Launch Chevron Brand Mark -->
+        <span class="brand-mark w-7 h-7 rounded-[8px] flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4.5" y="4.2" width="3.3" height="15.6" rx="1.2" fill="#ECF0ED" />
+            <path d="M9.7 12L16.4 5.1C17 4.5 18 4.5 18.6 5.1C19.2 5.7 19.2 6.7 18.6 7.3L14 12L18.6 16.7C19.2 17.3 19.2 18.3 18.6 18.9C18 19.5 17 19.5 16.4 18.9L9.7 12Z" fill="#8FAD95" />
+            <circle cx="19.2" cy="12" r="1.35" fill="#6B8E73" />
+          </svg>
+        </span>
+        <span class="font-extrabold tracking-tight text-white text-sm">Kickstart<span class="text-sage-light">2D</span></span>
+      </a>
+
+      <div class="hidden sm:flex items-center gap-1 text-xs font-medium">
+        <a href="#features" data-nav="features" class="nav-link px-3 py-1.5 rounded-full border border-transparent text-[#98a29c] hover:text-white transition-all">Features</a>
+        <a href="#install" data-nav="install" class="nav-link px-3 py-1.5 rounded-full border border-transparent text-[#98a29c] hover:text-white transition-all">Install</a>
+        <a href="#faq" data-nav="faq" class="nav-link px-3 py-1.5 rounded-full border border-transparent text-[#98a29c] hover:text-white transition-all">FAQ</a>
+      </div>
+
+      <div class="flex items-center">
+        <a href="https://github.com/lonesomecipherdev/Kickstart2D" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1d211f] hover:bg-[#262b28] border border-white/15 hover:border-sage/50 text-xs font-semibold text-white transition-colors">
+          <svg class="w-3.5 h-3.5 text-amber-300 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>Star on GitHub</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section class="pt-28 pb-14 px-4 sm:px-6 max-w-5xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#161a18] border border-[#2a302d] text-xs font-mono text-sage-light mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-sage-light"></span>
+        <span>Unity 6 • v1.0.0 UPM • MIT Open Source</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight leading-[1.1] text-white mb-5">
+        <span class="block">Ship cleaner Unity 6 2D games.</span>
+        <span class="block text-sage-light mt-1">Zero daily friction.</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-[#9aa49e] max-w-2xl mx-auto leading-relaxed mb-7">
+        26 deterministic 2D checks, in-place sprite tools, and persistent Play-Mode tweaks—with zero build overhead.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-7">
+        <a href="#install" class="px-6 py-3 rounded-xl bg-sage hover:bg-sage-light text-[#0d110e] text-sm font-bold transition-colors shadow-lg shadow-sage/15">
+          Install via UPM
+        </a>
+        <a href="#features" class="px-5 py-3 rounded-xl bg-[#181c1a] hover:bg-[#212623] border border-white/15 text-sm font-semibold text-white transition-colors">
+          See All Features
+        </a>
+      </div>
+
+      <!-- Compact Single-Line Engineering Trust Bar -->
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-mono text-[#838e88]">
+        <span><span class="text-sage-light">✓</span> Read-only on .cs</span>
+        <span class="hidden sm:inline text-[#323a35]">•</span>
+        <span><span class="text-sage-light">✓</span> Full Ctrl+Z Undo</span>
+        <span class="hidden sm:inline text-[#323a35]">•</span>
+        <span><span class="text-sage-light">✓</span> 0 KB in builds</span>
+      </div>
+    </section>
+
+    <!-- SECTION 1: FEATURE SHOWCASE -->
+    <section id="features" class="pb-16 px-4 sm:px-6 max-w-5xl mx-auto">
+      <div class="text-center mb-7">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sage-light mb-2">Built for Real Unity 6 Projects</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">Four focused tabs. Clean scene utilities.</h2>
+      </div>
+
+      <!-- Feature Switcher Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-7" role="tablist" aria-label="Kickstart2D Modules">
+        <button type="button" role="tab" aria-selected="true" data-feature="overview" class="feature-pill active px-3.5 py-2 rounded-xl text-xs font-semibold">01. Overview</button>
+        <button type="button" role="tab" aria-selected="false" data-feature="doctor" class="feature-pill px-3.5 py-2 rounded-xl text-xs font-semibold">02. 2D Doctor</button>
+        <button type="button" role="tab" aria-selected="false" data-feature="assets" class="feature-pill px-3.5 py-2 rounded-xl text-xs font-semibold">03. Asset Studio</button>
+        <button type="button" role="tab" aria-selected="false" data-feature="tweaks" class="feature-pill px-3.5 py-2 rounded-xl text-xs font-semibold">04. Play-Mode Tweaks</button>
+        <button type="button" role="tab" aria-selected="false" data-feature="utilities" class="feature-pill px-3.5 py-2 rounded-xl text-xs font-semibold">05. Utilities &amp; Sample</button>
+      </div>
+
+      <!-- Split Showcase Frame -->
+      <div class="showcase-frame p-5 sm:p-7">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+          <!-- Left Column: Feature Value Breakdown -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-sage/15 border border-sage/35 font-mono text-[11px] font-semibold text-sage-light" id="feat-tag">
+              TAB 01 • OVERVIEW
+            </div>
+            <h3 class="text-2xl font-extrabold tracking-tight text-white leading-snug" id="feat-title">
+              Instant setup health &amp; live 2D scene metrics
+            </h3>
+            <p class="text-sm text-[#9aa49e] leading-relaxed" id="feat-desc">
+              See your project's real technical health at a glance—backed by 26 deterministic Unity 6 checks, transparent ignored-issue tracking, and live scene telemetry.
+            </p>
+            <ul class="space-y-2.5 pt-1 text-sm text-[#dce2de]" id="feat-bullets">
+              <li class="flex items-start gap-2.5">
+                <span class="text-sage-light font-bold mt-0.5">✓</span>
+                <span><strong class="text-white font-semibold">Honest Setup &amp; Code Health:</strong> Breaks down core checks across Physics, Rendering, Code &amp; Assets, and Scene Setup—never hiding muted findings behind a fake 100%.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sage-light font-bold mt-0.5">✓</span>
+                <span><strong class="text-white font-semibold">Live Scene Metrics:</strong> Tracks active SpriteRenderers, Dynamic Rigidbody2Ds vs. Colliders, unique sprite materials, and scene texture memory (or live FPS in Play Mode).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sage-light font-bold mt-0.5">✓</span>
+                <span><strong class="text-white font-semibold">1-Click Quick Jumps:</strong> Jump straight into 2D Doctor, Asset Studio, Play-Mode Tweaks, or the Starter 4-Zone Playground.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Column: Real Unity Screenshot Frame (Auto-loads assets/*.png with faithful fallback) -->
+          <div class="lg:col-span-7">
+            <div class="rounded-xl overflow-hidden border border-[#2e3531] bg-[#111413]">
+              <!-- Window Chrome Strip -->
+              <div class="px-3.5 py-2 bg-[#1a1e1c] border-b border-[#272d2a] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-sage-light"></span>
+                  <span id="feat-frame-label" class="font-mono text-[11px] font-semibold text-white">Kickstart2D — Overview</span>
+                </div>
+                <span class="font-mono text-[10px] text-[#7c8680]">Unity 6 UI Toolkit • v1.0.0</span>
+              </div>
+
+              <!-- PANEL 1: OVERVIEW -->
+              <div id="shot-overview" class="shot-panel select-none">
+                <img
+                  src="assets/overview.png"
+                  alt="Kickstart2D Overview Tab inside Unity 6 showing Setup & Code Health and Live Scene Metrics"
+                  class="real-shot hidden w-full h-auto block"
+                />
+                <div class="shot-fallback p-4 sm:p-5 space-y-3">
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-sage/40 space-y-3">
+                    <div class="text-xs font-bold text-sage-light">Setup &amp; Code Health</div>
+                    <div class="p-3 rounded-lg bg-[#121514] border border-[#262c29] flex items-start justify-between">
+                      <div>
+                        <div class="text-3xl font-extrabold text-sage-light leading-none">100%</div>
+                        <div class="text-[11px] text-[#9aa49e] mt-1.5">26 of 26 core checks passed • 0 issues to fix</div>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-md bg-sage/15 border border-sage/45 text-[11px] font-semibold text-sage-light">Healthy</span>
+                    </div>
+                    <div class="p-3 rounded-lg bg-[#121514] border border-[#262c29] space-y-2 text-[11px]">
+                      <div>
+                        <div class="flex justify-between text-[#dce2de] mb-1"><span>Physics</span><span class="font-mono text-sage-light">100%</span></div>
+                        <div class="h-1 rounded-full bg-[#242a27]"><div class="h-full w-full rounded-full bg-sage-light"></div></div>
+                      </div>
+                      <div>
+                        <div class="flex justify-between text-[#dce2de] mb-1"><span>Rendering</span><span class="font-mono text-sage-light">100%</span></div>
+                        <div class="h-1 rounded-full bg-[#242a27]"><div class="h-full w-full rounded-full bg-sage-light"></div></div>
+                      </div>
+                      <div>
+                        <div class="flex justify-between text-[#dce2de] mb-1"><span>Code &amp; Assets</span><span class="font-mono text-sage-light">100%</span></div>
+                        <div class="h-1 rounded-full bg-[#242a27]"><div class="h-full w-full rounded-full bg-sage-light"></div></div>
+                      </div>
+                      <div>
+                        <div class="flex justify-between text-[#dce2de] mb-1"><span>Scene Setup</span><span class="font-mono text-sage-light">100%</span></div>
+                        <div class="h-1 rounded-full bg-[#242a27]"><div class="h-full w-full rounded-full bg-sage-light"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-[#272d2a] space-y-2.5">
+                    <div class="text-xs font-bold text-white">Live Scene &amp; Resource Metrics</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      <div class="p-2.5 rounded-lg bg-[#121514] border border-[#262c29]">
+                        <div class="text-[9px] font-mono uppercase text-[#838e88]">Sprites</div>
+                        <div class="text-sm font-bold text-sage-light mt-0.5">75</div>
+                      </div>
+                      <div class="p-2.5 rounded-lg bg-[#121514] border border-[#262c29]">
+                        <div class="text-[9px] font-mono uppercase text-[#838e88]">Physics2D</div>
+                        <div class="text-sm font-bold text-sage-light mt-0.5">3 / 28</div>
+                      </div>
+                      <div class="p-2.5 rounded-lg bg-[#121514] border border-[#262c29]">
+                        <div class="text-[9px] font-mono uppercase text-[#838e88]">Materials</div>
+                        <div class="text-sm font-bold text-sage-light mt-0.5">1</div>
+                      </div>
+                      <div class="p-2.5 rounded-lg bg-[#121514] border border-[#262c29]">
+                        <div class="text-[9px] font-mono uppercase text-[#838e88]">Textures</div>
+                        <div class="text-sm font-bold text-sage-light mt-0.5">18.9 MB</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 2: 2D DOCTOR -->
+              <div id="shot-doctor" class="shot-panel hidden select-none">
+                <img
+                  src="assets/2d-doctor.png"
+                  alt="Kickstart2D 2D Doctor Tab inside Unity 6 showing 26 deterministic checks and Copy Report"
+                  class="real-shot hidden w-full h-auto block"
+                />
+                <div class="shot-fallback p-4 sm:p-5 space-y-3">
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-[#272d2a] space-y-2.5">
+                    <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                      <span class="px-2.5 py-1.5 rounded-lg bg-[#121514] border border-[#2d3330] text-[#dce2de]">Active Scene ▾</span>
+                      <span class="px-3 py-1.5 rounded-lg bg-[#1c211e] border border-[#313834] text-white font-semibold">Scan Now</span>
+                      <span class="px-3 py-1.5 rounded-lg bg-sage/35 border border-sage/50 text-[#dce6de] font-semibold">Fix Safe Issues (0)</span>
+                      <span class="px-3 py-1.5 rounded-lg bg-[#1c211e] border border-[#313834] text-white font-semibold">Copy Report</span>
+                    </div>
+                    <div class="px-3 py-1.5 rounded-lg bg-[#121514] border border-[#262c29] font-mono text-[11px] text-white">
+                      0 Errors · 0 Warnings <span class="text-[#7c8680]">|</span> 26 checks run · 26 passed
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                      <span class="px-2.5 py-0.5 rounded-full bg-sage/20 border border-sage/55 text-white font-semibold">All</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#121514] border border-[#2a302d] text-[#9aa49e]">Physics</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#121514] border border-[#2a302d] text-[#9aa49e]">Rendering</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#121514] border border-[#2a302d] text-[#9aa49e]">Code &amp; Assets</span>
+                      <span class="ml-auto text-[#838e88]">Experimental &amp; Tips ☐</span>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-[#272d2a] space-y-1.5 text-[11px]">
+                    <div class="text-xs font-bold text-[#dce2de] mb-2">▾ Passed Checks (26)</div>
+                    <div class="flex justify-between py-0.5"><span class="text-[#dce2de]"><span class="text-sage-light mr-1.5">✓</span>Obsolete 2D API Usage (Unity 6)</span><span class="text-[#7c8680]">Code &amp; Assets</span></div>
+                    <div class="flex justify-between py-0.5"><span class="text-[#dce2de]"><span class="text-sage-light mr-1.5">✓</span>Frame-Edge Input Inside FixedUpdate()</span><span class="text-[#7c8680]">Code &amp; Assets</span></div>
+                    <div class="flex justify-between py-0.5"><span class="text-[#dce2de]"><span class="text-sage-light mr-1.5">✓</span>URP 2D Sprite-Lit Without Light2D</span><span class="text-[#7c8680]">Rendering</span></div>
+                    <div class="flex justify-between py-0.5"><span class="text-[#dce2de]"><span class="text-sage-light mr-1.5">✓</span>Tilemap Camera MSAA Seam Risk</span><span class="text-[#7c8680]">Rendering</span></div>
+                    <div class="flex justify-between py-0.5"><span class="text-[#dce2de]"><span class="text-sage-light mr-1.5">✓</span>PlatformEffector2D &amp; Player Movement Blockers</span><span class="text-[#7c8680]">Physics</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 3: ASSET STUDIO -->
+              <div id="shot-assets" class="shot-panel hidden select-none">
+                <img
+                  src="assets/asset-studio.png"
+                  alt="Kickstart2D Asset Studio Tab inside Unity 6 showing sprite sheet import, BG keying, and in-place Animation Builder"
+                  class="real-shot hidden w-full h-auto block"
+                />
+                <div class="shot-fallback p-4 sm:p-5 space-y-3">
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-[#272d2a] space-y-2.5">
+                    <div class="text-xs font-bold text-sage-light">Import Sprite or Character Sheet (5×5 Default)</div>
+                    <div class="w-full py-2 rounded-lg bg-sage text-[#0d110e] text-xs font-bold text-center">
+                      + Import PNG / Sheet from Computer...
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 text-[10.5px]">
+                      <span class="px-2.5 py-0.5 rounded-full bg-sage/20 border border-sage/55 text-white font-semibold">5×5 (25f)</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#121514] border border-[#2a302d] text-[#9aa49e]">4×4 (16f)</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#121514] border border-[#2a302d] text-[#9aa49e]">6×1 (6f)</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-[#121514] border border-[#2a302d] text-[#9aa49e]">Single Sprite</span>
+                    </div>
+                    <div class="space-y-1 text-[11px] text-[#cdd5d0]">
+                      <div><span class="text-sage-light font-bold mr-1.5">☑</span>Auto-Remove Solid Background (White / Black / Flat BG → PNG)</div>
+                      <div><span class="text-sage-light font-bold mr-1.5">☑</span>Auto-Scale to Hero Height (1.6u) • Preserves SpriteID</div>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-[#272d2a] space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-white">Character Animation Builder (Idle / Run / Attack / Jump)</span>
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sage/15 border border-sage/35 text-sage-light">Lossless In-Place</span>
+                    </div>
+                    <div class="text-[11px] text-[#9aa49e]">Rebuilds only the <code class="font-mono text-sage-light">m_Sprite</code> curve in-place — preserving GUIDs, <code class="font-mono text-[#dce2de]">loopTime</code>, <code class="font-mono text-[#dce2de]">AnimationEvents</code>, and trailing frame hold.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 4: PLAY-MODE TWEAKS -->
+              <div id="shot-tweaks" class="shot-panel hidden select-none">
+                <img
+                  src="assets/play-mode-tweaks.png"
+                  alt="Kickstart2D Play-Mode Tweaks Tab inside Unity 6 showing Play-Mode Tweaks Saver, Fixed-Timestep Box2D Jump Arc, and Fast Play Mode"
+                  class="real-shot hidden w-full h-auto block"
+                />
+                <div class="shot-fallback p-4 sm:p-5 space-y-3">
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-[#272d2a] space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-bold text-white">Jump Arc Preview (Fixed-Timestep Box2D)</span>
+                      <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sage/15 border border-sage/40 text-sage-light">2.85 m</span>
+                    </div>
+                    <svg viewBox="0 0 420 94" class="w-full h-[88px] block rounded-lg bg-[#111413] border border-[#242a27]">
+                      <g stroke="#1e2421" stroke-width="1">
+                        <line x1="0" y1="24" x2="420" y2="24" />
+                        <line x1="0" y1="48" x2="420" y2="48" />
+                        <line x1="0" y1="76" x2="420" y2="76" />
+                      </g>
+                      <line x1="18" y1="76" x2="402" y2="76" stroke="#425847" stroke-width="1.5" />
+                      <path d="M 32 76 Q 152 -2 272 76" fill="none" stroke="#8FAD95" stroke-width="2.5" stroke-linecap="round" />
+                      <line x1="152" y1="37" x2="152" y2="76" stroke="#6B8E73" stroke-width="1" stroke-dasharray="3 3" />
+                      <circle cx="152" cy="37" r="4" fill="#8FAD95" />
+                      <circle cx="272" cy="76" r="3.5" fill="#8FAD95" />
+                    </svg>
+                    <div class="grid grid-cols-2 gap-2">
+                      <div class="p-2 rounded-lg bg-[#121514] border border-[#262c29]">
+                        <div class="text-[9px] font-mono uppercase text-[#838e88]">Max Reach</div>
+                        <div class="text-xs font-bold text-white">7.4 tiles <span class="text-[#838e88] font-normal">• 1.05s hangtime</span></div>
+                      </div>
+                      <div class="p-2 rounded-lg bg-[#121514] border border-[#262c29]">
+                        <div class="text-[9px] font-mono uppercase text-[#838e88]">Jump Apex</div>
+                        <div class="text-xs font-bold text-white">2.8 tiles high <span class="text-[#838e88] font-normal">• 11.0 u/s</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-sage/35 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-bold text-white">Fast Play Mode (Skip Domain Reload)</div>
+                        <div class="text-[10.5px] text-[#9aa49e]">Enter Play Mode almost instantly + live static-state readiness check.</div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-md bg-sage/20 border border-sage/45 font-mono text-[10px] text-sage-light shrink-0">Instant Play Mode</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 5: RIGHT-CLICK UTILITIES & STARTER PLAYGROUND -->
+              <div id="shot-utilities" class="shot-panel hidden select-none">
+                <img
+                  src="assets/quick-guide.png"
+                  alt="Kickstart2D Quick Guide Tab inside Unity 6 showing Starter 4-Zone Playground UPM Sample and GameObject Right-Click Utilities"
+                  class="real-shot hidden w-full h-auto block"
+                />
+                <div class="shot-fallback p-4 sm:p-5 space-y-3">
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-sage/40 space-y-2.5">
+                    <div class="text-xs font-bold text-sage-light">Starter 4-Zone Playground (UPM Sample)</div>
+                    <div class="text-[11px] text-[#9aa49e]">Stays cleanly outside <code class="font-mono text-[#dce2de]">Assets/</code> until clicked. Imports the authored 4-zone 2D test level, prefabs, and <code class="font-mono text-sage-light">KickstartAudioResilience</code>.</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-center">
+                      <div class="py-2 rounded-lg bg-sage text-[#0d110e] font-bold">Open Starter Playground</div>
+                      <div class="py-2 rounded-lg bg-[#1c211e] border border-[#313834] text-white">Reset to Clean Default</div>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-[#161a18] border border-[#272d2a] space-y-2">
+                    <div class="text-xs font-bold text-white">Right-Click Menu: GameObject → Kickstart2D</div>
+                    <div class="grid grid-cols-2 gap-2 font-mono text-[10.5px] text-[#cdd5d0]">
+                      <div class="px-2.5 py-1.5 rounded-lg bg-[#121514] border border-[#262c29]">✓ Drop to Ground (Undo)</div>
+                      <div class="px-2.5 py-1.5 rounded-lg bg-[#121514] border border-[#262c29]">✓ Fit Collider to Sprite</div>
+                      <div class="px-2.5 py-1.5 rounded-lg bg-[#121514] border border-[#262c29]">✓ Snag-Free Tilemap Grid</div>
+                      <div class="px-2.5 py-1.5 rounded-lg bg-[#121514] border border-[#262c29]">✓ Multi-Align &amp; Flatten 2D</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CLEAN UPM INSTALLATION -->
+    <section id="install" class="py-16 px-4 sm:px-6 max-w-3xl mx-auto text-center border-t border-white/[0.07]">
+      <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sage-light mb-2">Unity Package Manager (UPM)</p>
+      <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
+        Install directly into Unity 6.
+      </h2>
+      <p class="text-sm text-[#9aa49e] max-w-lg mx-auto mb-7">
+        Package ID <code class="font-mono text-xs text-sage-light">com.lonesomecipherdev.kickstart2d</code>. Free, MIT-licensed, and strictly Editor-only—adding <strong class="text-white font-semibold">0 KB</strong> of editor code to your exported game builds.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left text-xs mb-6">
+        <div class="panel-card p-4">
+          <span class="font-mono text-sage-light font-bold">STEP 1</span>
+          <p class="text-[#d6ddd9] mt-1.5 leading-relaxed">Open <strong class="text-white">Window → Package Manager</strong> inside your Unity 6 project.</p>
+        </div>
+        <div class="panel-card p-4">
+          <span class="font-mono text-sage-light font-bold">STEP 2</span>
+          <p class="text-[#d6ddd9] mt-1.5 leading-relaxed">Click <strong class="text-white">+ → Install package from git URL…</strong> in the top-left corner.</p>
+        </div>
+        <div class="panel-card p-4">
+          <span class="font-mono text-sage-light font-bold">STEP 3</span>
+          <p class="text-[#d6ddd9] mt-1.5 leading-relaxed">Paste the URL below, then open <strong class="text-white">Tools → Kickstart2D</strong>.</p>
+        </div>
+      </div>
+
+      <div class="max-w-xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2 p-2 rounded-xl bg-[#161917] border border-[#2c312e]">
+        <code id="upm-git-url" class="flex-1 text-left px-3 py-2 font-mono text-xs text-sage-light overflow-x-auto whitespace-nowrap">
+          https://github.com/lonesomecipherdev/Kickstart2D.git
+        </code>
+        <button id="btn-copy-upm" type="button" class="px-5 py-2.5 rounded-lg bg-sage hover:bg-sage-light text-[#0d110e] text-xs font-bold transition-colors shrink-0">
+          Copy Git URL
+        </button>
+      </div>
+      <p id="copy-feedback" class="font-mono text-xs text-sage-light mt-2.5 opacity-0 transition-opacity">
+        ✓ Copied UPM Git URL to clipboard
+      </p>
+    </section>
+
+    <!-- SECTION 3: COLLAPSIBLE FAQ -->
+    <section id="faq" class="py-16 px-4 sm:px-6 max-w-3xl mx-auto border-t border-white/[0.07]">
+      <div class="text-center mb-8">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sage-light mb-2">Common Questions</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="faq-item panel-card open">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4" aria-expanded="true">
+            <span class="text-sm font-bold text-white">Does 2D Doctor ever edit my C# files or auto-move my level art?</span>
+            <svg class="faq-chevron w-4 h-4 text-[#8f9992] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <div class="px-5 pb-4 text-sm text-[#9aa49e] leading-relaxed">
+                Never. <strong class="text-white">2D Doctor is 100% read-only on your <code class="font-mono text-xs text-sage-light">.cs</code> files</strong>—it highlights scripts inside Unity's Project window via <strong class="text-white">Locate Script</strong> with exact line numbers and inline <strong class="text-white">How to fix</strong> guidance, and never moves your sprites or cameras silently. Every 1-click scene fix supports Unity's built-in <strong class="text-white">Ctrl+Z / Cmd+Z</strong> Undo stack.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item panel-card">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4" aria-expanded="false">
+            <span class="text-sm font-bold text-white">What Unity 6 2D bugs does 2D Doctor actually catch?</span>
+            <svg class="faq-chevron w-4 h-4 text-[#8f9992] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <div class="px-5 pb-4 text-sm text-[#9aa49e] leading-relaxed">
+                It runs 26 deterministic checks tailored to Unity 6 2D projects—including silently blocked <code class="font-mono text-xs text-sage-light">OnMouse*</code> and legacy <code class="font-mono text-xs text-sage-light">Input.*</code> calls under the New Input System, <code class="font-mono text-xs text-sage-light">GetKeyDown</code> dropped inside <code class="font-mono text-xs text-sage-light">FixedUpdate()</code>, 2D Animator <code class="font-mono text-xs text-sage-light">0.25s</code> 3D blend lag, Tilemap camera MSAA seams, URP <code class="font-mono text-xs text-sage-light">Sprite-Lit</code> without <code class="font-mono text-xs text-sage-light">Light2D</code>, frozen player axes, obsolete <code class="font-mono text-xs text-sage-light">rb.velocity</code> APIs, and buried trigger hazards. Plus you can copy a clean Markdown report in one click.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item panel-card">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4" aria-expanded="false">
+            <span class="text-sm font-bold text-white">Will Play-Mode Tweaks and Asset Studio work on my existing project?</span>
+            <svg class="faq-chevron w-4 h-4 text-[#8f9992] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <div class="px-5 pb-4 text-sm text-[#9aa49e] leading-relaxed">
+                Yes. <strong class="text-white">Play-Mode Tweaks</strong> tracks objects by Unity's <code class="font-mono text-xs text-sage-light">GlobalObjectId</code> (recording proper Prefab Instance overrides), lets you test at your Scene Camera without dirtying the scene, and includes a 1-click <strong class="text-white">Fast Play Mode (Skip Domain Reload)</strong> toggle with static-field safety checks. <strong class="text-white">Asset Studio</strong> preserves <code class="font-mono text-xs text-sage-light">SpriteRect.spriteID</code>, clip GUIDs, <code class="font-mono text-xs text-sage-light">loopTime</code>, and <code class="font-mono text-xs text-sage-light">AnimationEvents</code> in-place.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item panel-card">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4" aria-expanded="false">
+            <span class="text-sm font-bold text-white">Will installing this slow down or bloat my exported game?</span>
+            <svg class="faq-chevron w-4 h-4 text-[#8f9992] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <div class="px-5 pb-4 text-sm text-[#9aa49e] leading-relaxed">
+                Zero build bloat. All Editor windows, diagnostics, and scene utilities live strictly inside an <code class="font-mono text-xs text-sage-light">Editor</code>-only assembly definition and are completely stripped out on build. Even the Starter 4-Zone Playground stays tucked inside UPM <code class="font-mono text-xs text-sage-light">Samples~/</code> until you choose to import it.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item panel-card">
+          <button type="button" class="faq-trigger w-full px-5 py-4 text-left flex items-center justify-between gap-4" aria-expanded="false">
+            <span class="text-sm font-bold text-white">Which Unity versions are supported, and is it free?</span>
+            <svg class="faq-chevron w-4 h-4 text-[#8f9992] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <div class="px-5 pb-4 text-sm text-[#9aa49e] leading-relaxed">
+                Kickstart2D is built for <strong class="text-white">Unity 6 (6000.0+)</strong> with UI Toolkit, zero external dependencies, and zero telemetry. It is 100% free and open-source under the <strong class="text-white">MIT License</strong> for personal, student, game-jam, and commercial games.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Clean Footer -->
+  <footer class="relative z-10 border-t border-white/[0.07] py-8 px-4 sm:px-6 text-center text-xs text-[#838e88]">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">Kickstart<span class="text-sage-light">2D</span></span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <a href="https://github.com/lonesomecipherdev/Kickstart2D" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub Repository</a>
+        <span>•</span>
+        <span>MIT License</span>
+        <span>•</span>
+        <span>Unity 6 UPM v1.0.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
