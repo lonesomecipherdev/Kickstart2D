@@ -1,0 +1,47 @@
+{
+  "name": "com.lonesomecipherdev.kickstart2d",
+  "version": "1.0.0",
+  "displayName": "Kickstart2D",
+  "description": "A lightweight, Undo-safe Unity 6 2D workflow toolkit delivering 2D Doctor diagnostics with PII-free Markdown Copy Report, Fast Play Mode readiness, Asset Studio slicing and lossless clip rebuilding, Play-Mode tweaks persistence, and native GameObject 2D menus.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "documentationUrl": "https://github.com/lonesomecipherdev/Kickstart2D#readme",
+  "changelogUrl": "https://github.com/lonesomecipherdev/Kickstart2D/releases",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lonesomecipherdev/Kickstart2D.git"
+  },
+  "keywords": [
+    "2d",
+    "platformer",
+    "workflow",
+    "diagnostics",
+    "kinematics",
+    "scaffolding",
+    "tools"
+  ],
+  "author": {
+    "name": "lonesomecipherdev",
+    "url": "https://github.com/lonesomecipherdev"
+  },
+  "dependencies": {
+    "com.unity.2d.tilemap": "1.0.0",
+    "com.unity.2d.sprite": "1.0.0",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.modules.physics2d": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Starter 4-Zone 2D Playground",
+      "description": "Authored 4-zone 2D test level, animations, physics material, and KickstartAudioResilience helper.",
+      "path": "Samples~/StarterPlayground"
+    }
+  ]
+}

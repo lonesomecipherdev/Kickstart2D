@@ -1,0 +1,534 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <ui:VisualElement class="root-container">
+        <!-- Left Navigation Rail -->
+        <ui:VisualElement class="nav-rail">
+            <ui:VisualElement class="nav-top">
+                <!-- Branding Header -->
+                <ui:VisualElement class="nav-logo-container">
+                    <ui:VisualElement class="nav-logo-text-col">
+                        <ui:VisualElement class="nav-logo-title-row">
+                            <ui:Label text="KICKSTART" class="nav-logo-title" />
+                            <ui:Label text=" 2D" class="nav-logo-title nav-logo-title-green" />
+                        </ui:VisualElement>
+                        <ui:Label text="v1.0.0 • UPM" class="nav-logo-badge" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- 4 Focused Tabs -->
+                <ui:VisualElement class="nav-tab-list">
+                    <ui:Button name="tab-btn-overview" class="tab-button tab-button-active" tooltip="Project and active scene health overview, live metrics, and quick shortcuts.">
+                        <ui:VisualElement class="tab-left-group">
+                            <ui:Label text="Overview" class="tab-label" />
+                        </ui:VisualElement>
+                    </ui:Button>
+
+                    <ui:Button name="tab-btn-doctor" class="tab-button" tooltip="Catch and fix common Unity 6 2D scene, input, physics, and script issues.">
+                        <ui:VisualElement class="tab-left-group">
+                            <ui:Label text="2D Doctor" class="tab-label" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="tab-badge-doctor" class="tab-badge-doctor" style="display: none;">
+                            <ui:Label name="tab-badge-doctor-text" text="0" />
+                        </ui:VisualElement>
+                    </ui:Button>
+
+                    <ui:Button name="tab-btn-assetstudio" class="tab-button" tooltip="Import sprites or sheets, remove solid backgrounds, and build character animations.">
+                        <ui:VisualElement class="tab-left-group">
+                            <ui:Label text="Asset Studio" class="tab-label" />
+                        </ui:VisualElement>
+                    </ui:Button>
+
+                    <ui:Button name="tab-btn-kinematics" class="tab-button" tooltip="Save Play-Mode tweaks by GlobalObjectId, Test at Camera, and inspect exact Jump Arcs.">
+                        <ui:VisualElement class="tab-left-group">
+                            <ui:Label text="Play-Mode Tweaks" class="tab-label" />
+                        </ui:VisualElement>
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Bottom Quick Guide -->
+            <ui:VisualElement class="nav-bottom">
+                <ui:Button name="tab-btn-guide" class="tab-button tab-button-compact" tooltip="Quick Guide to Kickstart2D tabs, GameObject right-click utilities, and the Starter Playground sample.">
+                    <ui:VisualElement class="tab-left-group">
+                        <ui:Label text="? Quick Guide" class="tab-label" />
+                    </ui:VisualElement>
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Right Content Area -->
+        <ui:VisualElement class="content-area">
+            <!-- Top Header Bar -->
+            <ui:VisualElement class="content-header">
+                <ui:VisualElement class="content-header-text">
+                    <ui:Label name="header-title" class="header-title" text="Overview" />
+                    <ui:Label name="header-subtitle" class="header-subtitle" text="Live project health, active 2D scene metrics, and quick jump workflows." />
+                </ui:VisualElement>
+                <ui:VisualElement class="header-actions-group">
+                    <ui:Label name="lbl-last-synced" class="last-synced-label" text="Last synced --:--:--" tooltip="Timestamp of the last diagnostic or scene refresh." />
+                    <ui:Button name="btn-refresh" class="btn-secondary btn-refresh" text="Refresh" tooltip="Re-run diagnostics and refresh the active tab." />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Scrollable Content -->
+            <ui:ScrollView name="content-scroll" class="content-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden">
+                <!-- ==================== TAB 1: OVERVIEW ==================== -->
+                <ui:VisualElement name="pane-overview" class="tab-pane">
+                    <!-- Card 1: Setup & Code Health Hero Card -->
+                    <ui:VisualElement class="card card-accent-sage">
+                        <ui:Label text="Setup &amp; Code Health" class="card-header" style="color: #8FAD95;" />
+                        <ui:VisualElement class="overview-hero-row">
+                            <ui:VisualElement class="overview-score-pane">
+                                <ui:VisualElement class="overview-score-top">
+                                    <ui:Label name="overview-health-score" text="100%" class="overview-score-value" />
+                                    <ui:Label name="overview-health-badge" text="Healthy" class="issue-badge issue-badge-success" />
+                                </ui:VisualElement>
+                                <ui:Label name="overview-health-summary" text="0 of 0 checks passed • 0 issues to fix" class="overview-score-caption" />
+                            </ui:VisualElement>
+
+                            <ui:VisualElement class="overview-bars-pane">
+                                <ui:VisualElement class="doctor-health-bars">
+                                    <ui:VisualElement class="doctor-bar-row">
+                                        <ui:VisualElement class="doctor-bar-meta">
+                                            <ui:Label text="Physics" class="doctor-bar-name" />
+                                            <ui:Label name="overview-bar-val-physics" text="100%" class="doctor-bar-val" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="doctor-bar-track">
+                                            <ui:VisualElement name="overview-bar-fill-physics" class="doctor-bar-fill" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+
+                                    <ui:VisualElement class="doctor-bar-row">
+                                        <ui:VisualElement class="doctor-bar-meta">
+                                            <ui:Label text="Rendering" class="doctor-bar-name" />
+                                            <ui:Label name="overview-bar-val-rendering" text="100%" class="doctor-bar-val" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="doctor-bar-track">
+                                            <ui:VisualElement name="overview-bar-fill-rendering" class="doctor-bar-fill" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+
+                                    <ui:VisualElement class="doctor-bar-row">
+                                        <ui:VisualElement class="doctor-bar-meta">
+                                            <ui:Label text="Code &amp; Assets" class="doctor-bar-name" />
+                                            <ui:Label name="overview-bar-val-code" text="100%" class="doctor-bar-val" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="doctor-bar-track">
+                                            <ui:VisualElement name="overview-bar-fill-code" class="doctor-bar-fill" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+
+                                    <ui:VisualElement class="doctor-bar-row" style="margin-bottom: 0;">
+                                        <ui:VisualElement class="doctor-bar-meta">
+                                            <ui:Label text="Scene Setup" class="doctor-bar-name" />
+                                            <ui:Label name="overview-bar-val-setup" text="100%" class="doctor-bar-val" />
+                                        </ui:VisualElement>
+                                        <ui:VisualElement class="doctor-bar-track">
+                                            <ui:VisualElement name="overview-bar-fill-setup" class="doctor-bar-fill" />
+                                        </ui:VisualElement>
+                                    </ui:VisualElement>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="button-group-row">
+                            <ui:Button name="overview-btn-open-doctor" class="btn-primary" text="Open 2D Doctor" tooltip="Jump directly to 2D Doctor findings and 1-click fixes." />
+                            <ui:Button name="overview-btn-rescan" class="btn-secondary" text="Rescan Project" tooltip="Run all 2D Doctor checks on the active target right now." />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Card 2: Live Scene & Resource Metrics -->
+                    <ui:VisualElement class="card">
+                        <ui:Label text="Live Scene &amp; Resource Metrics" class="card-header" />
+                        <ui:VisualElement class="matrix-grid">
+                            <ui:VisualElement class="matrix-card">
+                                <ui:Label text="SPRITES" class="matrix-title" />
+                                <ui:Label name="overview-metric-sprites" text="0" class="matrix-value" />
+                                <ui:Label name="overview-metric-sprites-sub" text="Sprite + Tilemap renderers" class="matrix-sub" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="matrix-card">
+                                <ui:Label text="PHYSICS2D" class="matrix-title" />
+                                <ui:Label name="overview-metric-physics" text="0 / 0" class="matrix-value" />
+                                <ui:Label name="overview-metric-physics-sub" text="Dynamic RB / Colliders" class="matrix-sub" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="matrix-card">
+                                <ui:Label text="MATERIALS" class="matrix-title" />
+                                <ui:Label name="overview-metric-materials" text="0" class="matrix-value" />
+                                <ui:Label name="overview-metric-materials-sub" text="Unique sprite materials" class="matrix-sub" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="matrix-card">
+                                <ui:Label name="overview-metric-textures-title" text="TEXTURES" class="matrix-title" />
+                                <ui:Label name="overview-metric-textures" text="0.0 MB" class="matrix-value" />
+                                <ui:Label name="overview-metric-textures-sub" text="Active scene sprite memory" class="matrix-sub" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Card 3: Quick Jump Shortcuts -->
+                    <ui:VisualElement class="card">
+                        <ui:Label text="Quick Jump Shortcuts" class="card-header" />
+                        <ui:VisualElement class="overview-quick-grid">
+                            <ui:Button name="overview-quick-doctor" class="btn-secondary overview-quick-btn" text="Run 2D Doctor" tooltip="Jump to 2D Doctor and run an immediate scan." />
+                            <ui:Button name="overview-quick-studio" class="btn-secondary overview-quick-btn" text="Import &amp; Animate Sprites" tooltip="Open Asset Studio to slice sheets and rebuild animation clips." />
+                            <ui:Button name="overview-quick-tweaks" class="btn-secondary overview-quick-btn" text="Save Play-Mode Tweaks" tooltip="Open Play-Mode Tweaks to persist movement tuning with Undo." />
+                            <ui:Button name="overview-quick-playground" class="btn-secondary overview-quick-btn" text="Import &amp; Open Starter Playground" tooltip="Imports the Starter 4-Zone 2D Playground sample and opens it cleanly." />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- ==================== TAB 2: 2D DOCTOR ==================== -->
+                <ui:VisualElement name="pane-doctor" class="tab-pane tab-pane-hidden">
+                    <ui:VisualElement class="card card-accent-sage">
+                        <ui:VisualElement class="doctor-top-bar">
+                            <ui:DropdownField name="doctor-scope-dropdown" class="doctor-scope-dropdown" tooltip="Choose scan target: Active Scene, Open Prefab in Prefab Stage, or Project-wide Prefabs &amp; Scenes (on-demand)." />
+                            <ui:Button name="btn-run-diagnostics" class="btn-secondary doctor-top-btn" text="Scan Now" tooltip="Scan the selected scope for common 2D issues." />
+                            <ui:Button name="btn-resolve-all" class="btn-primary doctor-top-btn" text="Fix Safe Issues (0)" tooltip="Applies ONLY safe fixes inside one Undo group." />
+                            <ui:Button name="btn-copy-report" class="btn-secondary doctor-top-btn" text="Copy Report" tooltip="Copy a clean, PII-free Markdown diagnostic report to clipboard for AI assistants or GitHub Issues." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="doctor-summary-row">
+                            <ui:Label name="label-doctor-status" text="0 Errors · 0 Warnings | 0 checks run · 0 passed" class="doctor-summary-label" />
+                            <ui:Button name="doctor-btn-clear-ignores" class="btn-ping doctor-clear-ignores-btn" text="Ignored (0) · Clear" style="display: none;" tooltip="Clear all ignored items." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="doctor-filter-toolbar">
+                            <ui:VisualElement class="doctor-filter-row">
+                                <ui:Button name="doctor-filter-all" class="doctor-filter-pill doctor-filter-pill-active" text="All" tooltip="Show all active findings." />
+                                <ui:Button name="doctor-filter-physics" class="doctor-filter-pill" text="Physics" tooltip="Show Physics2D, effectors, interpolation, and spawn findings." />
+                                <ui:Button name="doctor-filter-rendering" class="doctor-filter-pill" text="Rendering" tooltip="Show Main Camera, Z/clipping, Sorting Layer, and URP Light2D findings." />
+                                <ui:Button name="doctor-filter-code" class="doctor-filter-pill" text="Code &amp; Assets" tooltip="Show Missing Scripts, broken refs, obsolete APIs, input handling, UI, Animator, and sprite asset findings." />
+                            </ui:VisualElement>
+                            <ui:Toggle name="doctor-toggle-experimental" label="Experimental &amp; Tips" class="doctor-exp-toggle" tooltip="Enable opt-in heuristic and tip checks (never auto-fixed)." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="doctor-ignored-banner" class="doctor-ignored-banner" style="display: none;">
+                            <ui:Label name="doctor-ignored-banner-label" text="0 finding(s) are currently ignored and hidden from scans." class="doctor-ignored-banner-text" />
+                            <ui:Button name="doctor-btn-restore-ignored" text="Restore Ignored" class="btn-ping doctor-restore-ignores-btn" tooltip="Restore all ignored findings and re-scan." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="doctor-experimental-drawer" class="doctor-experimental-drawer" style="display: none;">
+                            <uie:ObjectField name="doctor-spawn-player-field" label="Spawn Check Player" class="lab-object-field" tooltip="Optional scene GameObject for opt-in spawn clearance measurement (tip only, never auto-fixed)." />
+                            <ui:Label text="Experimental &amp; Tip checks are diagnostic-only and are never modified by Fix Safe Issues." class="help-text" style="margin-bottom: 0;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement name="container-doctor-issues" style="flex-direction: column;">
+                        <ui:VisualElement class="empty-state">
+                            <ui:Label text="✓ Zero issues detected" class="empty-state-text" />
+                            <ui:Label text="Click 'Scan Now' to inspect your active 2D setup." class="empty-state-sub" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:Foldout name="doctor-passed-foldout" text="Passed Checks (0)" value="false" class="doctor-passed-foldout">
+                        <ui:VisualElement name="doctor-passed-list" class="doctor-passed-list" />
+                    </ui:Foldout>
+                </ui:VisualElement>
+
+                <!-- ==================== TAB 2: ASSET STUDIO ==================== -->
+                <ui:VisualElement name="pane-assetstudio" class="tab-pane tab-pane-hidden">
+                    <!-- Card 1: Smart Grid Import & Auto-BG Removal -->
+                    <ui:VisualElement class="card card-accent-sage">
+                        <ui:Label text="Import Sprite or Character Sheet (5×5 Default)" class="card-header" style="color: #8FAD95;" />
+                        <ui:Label text="Imports PNG/JPG cleanly into Assets/Kickstart2D_Assets/Sprites/, optionally flood-fills solid backgrounds to PNG, and preserves SpriteRect.spriteID on re-slice." class="card-subtitle" />
+
+                        <uie:ObjectField name="studio-field-active-asset" label="Active Sprite / Sheet" class="palette-field customizer-obj-field" tooltip="Pick an existing Sprite or Texture2D from your Project, or click Import below to bring in art from your computer." />
+
+                        <ui:VisualElement class="button-group-row" style="margin-top: 6px; margin-bottom: 8px;">
+                            <ui:Button name="studio-btn-import-file" class="btn-primary" text="+ Import PNG / Sheet from Computer..." tooltip="Choose a .png, .jpg, or .jpeg sprite sheet on your computer to key solid backgrounds, auto-scale PPU, and slice safely." />
+                        </ui:VisualElement>
+
+                        <ui:Label text="Grid Slicer Preset (Columns × Rows):" class="cockpit-sublabel" />
+                        <ui:VisualElement class="studio-options-row">
+                            <ui:Button name="studio-preset-5x5" class="btn-preset-pill btn-preset-pill-active" text="5×5 (25f)" tooltip="Slice into 5 columns × 5 rows (25 frames, top-left Frame 0 to bottom-right Frame 24)." />
+                            <ui:Button name="studio-preset-4x4" class="btn-preset-pill" text="4×4 (16f)" tooltip="Slice into 4 columns × 4 rows (16 frames)." />
+                            <ui:Button name="studio-preset-6x1" class="btn-preset-pill" text="6×1 (6f)" tooltip="Slice a 6-frame horizontal strip (6 columns × 1 row)." />
+                            <ui:Button name="studio-preset-single" class="btn-preset-pill" text="Single Sprite" tooltip="Import as one single crisp Sprite (no multi-frame slicing)." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="studio-toggles-col" style="margin-top: 4px; margin-bottom: 4px;">
+                            <ui:Toggle name="studio-toggle-remove-bg" label="Auto-Remove Solid Background (White / Black / Flat BG → PNG)" value="true" class="studio-option-toggle" tooltip="Samples top-left corner pixel (0, height-1) and flood-fills connected solid background pixels out with 1px smooth de-fringing, saving clean transparent PNG." />
+                            <ui:Toggle name="studio-toggle-auto-scale" label="Auto-Scale to Hero Height (1.6u)" value="true" class="studio-option-toggle" tooltip="Automatically computes spritePixelsPerUnit = Round(frameHeight / 1.6f) so 1024×1024 (204px frame) sheets match gameplay hero scale." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="studio-slice-controls" class="form-section" style="margin-top: 4px; padding: 8px 10px;">
+                            <ui:VisualElement class="studio-wh-row">
+                                <ui:IntegerField name="studio-grid-cols" label="Cols" value="5" class="studio-num-field" tooltip="Number of grid columns." />
+                                <ui:IntegerField name="studio-grid-rows" label="Rows" value="5" class="studio-num-field" tooltip="Number of grid rows (read top-to-bottom)." />
+                                <ui:Button name="studio-btn-apply-slice" class="btn-secondary studio-slice-apply-btn" text="Apply Slice &amp; Key" tooltip="Re-slice using ISpriteEditorDataProvider while preserving SpriteRect.spriteID." />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="studio-manual-ppu-row" class="studio-options-row" style="margin-top: 4px;">
+                            <ui:Label text="Manual PPU:" class="preset-pills-label" />
+                            <ui:Button name="studio-ppu-16" class="btn-preset-pill" text="16" tooltip="Manual PPU 16." />
+                            <ui:Button name="studio-ppu-32" class="btn-preset-pill btn-preset-pill-active" text="32" tooltip="Manual PPU 32." />
+                            <ui:Button name="studio-ppu-48" class="btn-preset-pill" text="48" tooltip="Manual PPU 48." />
+                            <ui:Button name="studio-ppu-64" class="btn-preset-pill" text="64" tooltip="Manual PPU 64." />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- Card 2: Lossless In-Place Character Animation Builder -->
+                    <ui:VisualElement class="card">
+                        <ui:VisualElement style="flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 4px;">
+                            <ui:Label text="Character Animation Builder (Idle / Run / Attack / Jump)" class="card-header" style="margin-bottom: 0;" />
+                            <ui:Label name="studio-anim-summary-pill" text="0 frames ready" class="pitfalls-badge" tooltip="Active frame count detected cleanly from your imported sheet(s)." />
+                        </ui:VisualElement>
+                        <ui:Label text="Rebuilds only the m_Sprite curve in-place (preserving GUIDs, loopTime, AnimationEvents, and trailing frame hold)." class="card-subtitle" />
+
+                        <ui:TextField name="studio-char-name" label="Character Name" value="Cipher" class="customizer-text-field" style="margin-bottom: 8px; max-width: 100%;" tooltip="Subfolder &amp; asset prefix inside Assets/Kickstart2D_Assets/Animations/." />
+
+                        <ui:VisualElement class="studio-anim-list">
+                            <!-- Idle Row -->
+                            <ui:VisualElement class="studio-anim-row studio-multi-row">
+                                <ui:VisualElement class="studio-multi-top">
+                                    <ui:Toggle name="studio-anim-idle-enabled" label="Idle" value="true" class="studio-anim-toggle" tooltip="Include looping Idle clip." />
+                                    <uie:ObjectField name="studio-anim-idle-sheet" class="studio-state-sheet-field" tooltip="Idle Sprite Sheet (Texture2D). Leave empty to use Active Sheet above." />
+                                    <ui:Button name="studio-anim-idle-import" class="btn-secondary studio-row-import-btn" text="Import..." tooltip="Import, remove solid BG, and auto-slice an Idle sheet directly into this row." />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="studio-anim-inputs">
+                                    <ui:IntegerField name="studio-anim-idle-start" label="Start" value="0" class="studio-frame-field" />
+                                    <ui:IntegerField name="studio-anim-idle-end" label="End" value="24" class="studio-frame-field" />
+                                    <ui:IntegerField name="studio-anim-idle-fps" label="FPS" value="24" class="studio-frame-field" />
+                                    <ui:FloatField name="studio-anim-idle-speed" label="Speed" value="1.0" class="studio-frame-field" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- Run Row -->
+                            <ui:VisualElement class="studio-anim-row studio-multi-row">
+                                <ui:VisualElement class="studio-multi-top">
+                                    <ui:Toggle name="studio-anim-run-enabled" label="Run" value="false" class="studio-anim-toggle" tooltip="Include looping Run clip." />
+                                    <uie:ObjectField name="studio-anim-run-sheet" class="studio-state-sheet-field" tooltip="Run Sprite Sheet (Texture2D)." />
+                                    <ui:Button name="studio-anim-run-import" class="btn-secondary studio-row-import-btn" text="Import..." tooltip="Import a Run sheet directly into this row." />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="studio-anim-inputs">
+                                    <ui:IntegerField name="studio-anim-run-start" label="Start" value="0" class="studio-frame-field" />
+                                    <ui:IntegerField name="studio-anim-run-end" label="End" value="24" class="studio-frame-field" />
+                                    <ui:IntegerField name="studio-anim-run-fps" label="FPS" value="24" class="studio-frame-field" />
+                                    <ui:FloatField name="studio-anim-run-speed" label="Speed" value="1.2" class="studio-frame-field" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- Attack Row -->
+                            <ui:VisualElement class="studio-anim-row studio-multi-row">
+                                <ui:VisualElement class="studio-multi-top">
+                                    <ui:Toggle name="studio-anim-attack-enabled" label="Attack" value="false" class="studio-anim-toggle" tooltip="Include Attack clip." />
+                                    <uie:ObjectField name="studio-anim-attack-sheet" class="studio-state-sheet-field" tooltip="Attack Sprite Sheet (Texture2D)." />
+                                    <ui:Button name="studio-anim-attack-import" class="btn-secondary studio-row-import-btn" text="Import..." tooltip="Import an Attack sheet directly into this row." />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="studio-anim-inputs">
+                                    <ui:IntegerField name="studio-anim-attack-start" label="Start" value="0" class="studio-frame-field" />
+                                    <ui:IntegerField name="studio-anim-attack-end" label="End" value="24" class="studio-frame-field" />
+                                    <ui:IntegerField name="studio-anim-attack-fps" label="FPS" value="24" class="studio-frame-field" />
+                                    <ui:FloatField name="studio-anim-attack-speed" label="Speed" value="2.0" class="studio-frame-field" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+
+                            <!-- Jump Row -->
+                            <ui:VisualElement class="studio-anim-row studio-multi-row">
+                                <ui:VisualElement class="studio-multi-top">
+                                    <ui:Toggle name="studio-anim-jump-enabled" label="Jump" value="false" class="studio-anim-toggle" tooltip="Include Jump clip." />
+                                    <uie:ObjectField name="studio-anim-jump-sheet" class="studio-state-sheet-field" tooltip="Jump Sprite Sheet (Texture2D)." />
+                                    <ui:Button name="studio-anim-jump-import" class="btn-secondary studio-row-import-btn" text="Import..." tooltip="Import a Jump sheet directly into this row." />
+                                </ui:VisualElement>
+                                <ui:VisualElement class="studio-anim-inputs">
+                                    <ui:IntegerField name="studio-anim-jump-start" label="Start" value="0" class="studio-frame-field" />
+                                    <ui:IntegerField name="studio-anim-jump-end" label="End" value="24" class="studio-frame-field" />
+                                    <ui:IntegerField name="studio-anim-jump-fps" label="FPS" value="24" class="studio-frame-field" />
+                                    <ui:FloatField name="studio-anim-jump-speed" label="Speed" value="1.0" class="studio-frame-field" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="button-group-row" style="margin-top: 8px;">
+                            <ui:Button name="studio-btn-generate-anims" class="btn-secondary" text="Build / Update Animator &amp; Clips" tooltip="Generates or updates clips and AnimatorController in-place without breaking GUID references." />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="flex-direction: row; align-items: center; margin-top: 8px;">
+                            <uie:ObjectField name="studio-field-generated-ctrl" label="Edit / Active Controller" class="palette-field customizer-obj-field" style="flex-grow: 1; flex-shrink: 1; min-width: 0; margin-bottom: 0;" tooltip="Assign an existing AnimatorController to inspect and edit its states in-place." />
+                            <ui:Button name="studio-btn-clear-ctrl" class="btn-secondary" text="Clear / New" style="flex-shrink: 0; margin-left: 6px; padding: 4px 10px;" tooltip="Clears Edit / Active Controller so the next build creates a fresh AnimatorController." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="cockpit-divider" style="margin-top: 10px;" />
+                        <ui:VisualElement class="button-group-row" style="margin-top: 4px;">
+                            <ui:Button name="studio-btn-apply-selected" class="btn-primary" text="Apply to 'Selected'" tooltip="Assigns the Idle sprite, AnimatorController, and tight geometry collider on the selected GameObject (Undo)." />
+                            <ui:Button name="studio-btn-save-prefab" class="btn-secondary" text="Save as Prefab" tooltip="Saves a drop-in Character Prefab into Assets/Kickstart2D_Assets/Prefabs/." />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- ==================== TAB 3: PLAY-MODE TWEAKS ==================== -->
+                <ui:VisualElement name="pane-kinematics" class="tab-pane tab-pane-hidden">
+                    <!-- Linked Character Bar -->
+                    <ui:VisualElement class="status-strip">
+                        <ui:VisualElement class="status-strip-left">
+                            <ui:VisualElement name="status-player-indicator" class="status-indicator-dot" />
+                            <ui:Label name="label-player-linked-status" text="Linked: None [Edit Mode]" class="status-strip-text" />
+                        </ui:VisualElement>
+                        <ui:Button name="btn-ping-player" class="btn-secondary" text="Ping Hero" style="padding: 4px 10px; font-size: 11px;" tooltip="Highlight and select the active scene character in the Hierarchy." />
+                    </ui:VisualElement>
+
+                    <!-- Card 1: GlobalObjectId-Keyed Play-Mode Tweaks Saver -->
+                    <ui:VisualElement class="card card-accent-sage">
+                        <ui:Label text="Play-Mode Tweaks Saver" class="card-header" style="color: #8FAD95;" />
+                        <ui:Label name="label-kinematics-target" text="Keyed by GlobalObjectId. Applies via SerializedObject + PrefabUtility inside one Undo group." class="card-subtitle" />
+
+                        <ui:VisualElement name="tweaks-unsaved-banner" class="spawner-amber-banner" style="display: none; margin-top: 0; margin-bottom: 8px;">
+                            <ui:Label text="Save the current scene before capturing Play-Mode tweaks so GlobalObjectIds remain stable." class="spawner-amber-label" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="form-section">
+                            <ui:Slider name="slider-tune-speed" label="Run Speed" low-value="1" high-value="24" value="7.8" show-input-field="true" tooltip="Horizontal movement speed (units/sec)." />
+                            <ui:Slider name="slider-tune-jump" label="Jump Distance (Tiles)" low-value="1" high-value="14" value="6.0" show-input-field="true" tooltip="Target horizontal gap clearance at full run speed (tiles/units)." />
+                            <ui:Slider name="slider-tune-gravity" label="Fall Weight" low-value="0.5" high-value="10" value="3.6" show-input-field="true" tooltip="Rigidbody2D gravityScale multiplier." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="button-group-row" style="align-items: center;">
+                            <ui:Button name="btn-capture-snapshot" class="btn-secondary" text="Save Current Tweaks" tooltip="Captures selected/linked scene objects by GlobalObjectId into SessionState (skips runtime-spawned objects)." />
+                            <ui:Button name="btn-restore-snapshot" class="btn-primary" text="Apply Tweaks" tooltip="Applies saved Play-Mode tweaks via SerializedObject + PrefabUtility inside one Undo group." />
+                            <ui:Button name="btn-discard-snapshot" class="btn-secondary" text="Discard" style="display: none; flex-grow: 0; padding: 6px 10px;" tooltip="Clears pending Play-Mode tweaks from SessionState." />
+                        </ui:VisualElement>
+
+                        <ui:Label name="label-snapshot-info" text="No pending Play-Mode tweaks. Stored in SessionState (clears when Unity closes)." class="help-text" style="margin-top: 6px;" />
+                        <ui:VisualElement name="tweaks-diff-list" class="doctor-passed-list" style="margin-top: 4px; display: none;" />
+                    </ui:VisualElement>
+
+                    <!-- Card 2: Non-Dirtying Test at Camera -->
+                    <ui:VisualElement class="card">
+                        <ui:Label text="Non-Dirtying Test at Camera" class="card-header" />
+                        <ui:Label text="Places the Player at the captured Scene View pivot on Play Mode entry without ever moving or dirtying the Edit-Mode scene." class="card-subtitle" />
+
+                        <ui:VisualElement style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                            <ui:Toggle name="toggle-test-at-camera" label="Test at Scene Camera on Play" value="false" class="studio-option-toggle" tooltip="Moves Player to the captured Scene Pivot on EnteredPlayMode only." />
+                            <ui:Button name="btn-capture-scene-pivot" class="btn-secondary" text="Capture Scene Pivot" tooltip="Reads SceneView.lastActiveSceneView.pivot (z = 0) into SessionState without dirtying the scene." />
+                        </ui:VisualElement>
+                        <ui:Label name="label-captured-pivot" text="No Scene Pivot captured yet." class="help-text" style="margin-bottom: 0;" />
+                    </ui:VisualElement>
+
+                    <!-- Card 3: Exact Time.fixedDeltaTime Jump Arc Visual Aid -->
+                    <ui:Foldout name="foldout-jump-arc" text="Jump Arc Preview (Fixed-Timestep Box2D)" value="true" class="doctor-passed-foldout" style="margin-top: 0; padding: 10px 12px;">
+                        <ui:VisualElement style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 4px; flex-wrap: wrap;">
+                            <ui:Label name="label-jump-arc-sim-meta" text="Simulating velocity -> linearDamping -> position at Time.fixedDeltaTime" class="card-subtitle" style="margin-bottom: 0;" />
+                            <ui:Label name="readout-apex" text="2.61 m" class="pitfalls-badge" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="trajectory-canvas" class="trajectory-canvas" tooltip="Exact Time.fixedDeltaTime Box2D jump trajectory including linearDamping." />
+
+                        <ui:VisualElement class="matrix-grid">
+                            <ui:VisualElement class="matrix-card">
+                                <ui:Label text="MAX REACH" class="matrix-title" />
+                                <ui:Label name="matrix-val-dash" text="6.0 tiles" class="matrix-value" />
+                                <ui:Label name="readout-hangtime" text="0.77 s hangtime" class="matrix-sub" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="matrix-card">
+                                <ui:Label text="JUMP APEX" class="matrix-title" />
+                                <ui:Label name="matrix-val-hurdle" text="2.6 tiles high" class="matrix-value" />
+                                <ui:Label name="readout-impulse" text="13.6 u/s launch" class="matrix-sub" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:Foldout>
+
+                    <!-- Card 4: Fast Play Mode (Skip Domain Reload) -->
+                    <ui:VisualElement class="card" style="margin-top: 8px;">
+                        <ui:Label text="Fast Play Mode (Skip Domain Reload)" class="card-header" />
+                        <ui:Label text="Enter Play Mode almost instantly by skipping full C# Domain Reloads." class="card-subtitle" />
+                        <ui:VisualElement style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                            <ui:Label name="lbl-fast-play-status" text="Standard Reload" class="issue-badge issue-badge-warning" />
+                            <ui:Button name="btn-toggle-fast-play" class="btn-secondary" text="Enable Fast Play Mode" tooltip="Toggles Unity EditorSettings.enterPlayModeOptions to skip Domain Reload when entering Play Mode." />
+                        </ui:VisualElement>
+                        <ui:Label name="lbl-fast-play-safety" text="✓ Ready — 0 unguarded static fields detected in your runtime scripts." class="help-text" style="margin-bottom: 0; color: #8FAD95;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- ==================== QUICK GUIDE VIEW ==================== -->
+                <ui:VisualElement name="pane-guide" class="tab-pane tab-pane-hidden">
+                    <ui:VisualElement class="card card-accent-sage">
+                        <ui:Label text="Kickstart2D Quick Guide" class="card-header" style="color: #8FAD95;" />
+                        <ui:Label text="Four focused workspace tabs plus native GameObject right-click menus — zero build bloat and full Undo support." class="card-subtitle" style="margin-bottom: 0;" />
+                    </ui:VisualElement>
+
+                    <!-- Starter 4-Zone Playground Launcher Card -->
+                    <ui:VisualElement class="card card-accent-sage">
+                        <ui:Label text="Starter 4-Zone Playground (UPM Sample)" class="card-header" style="color: #8FAD95;" />
+                        <ui:Label text="Stays cleanly outside Assets/ until you click below. Imports the authored 4-zone 2D test level, prefabs, and KickstartAudioResilience helper, then opens StarterPlayground.unity." class="card-subtitle" />
+                        <ui:VisualElement class="button-group-row" style="margin-top: 2px;">
+                            <ui:Button name="guide-btn-starter-playground" class="btn-primary" text="Import &amp; Open Starter Playground" tooltip="Imports the UPM sample if needed and opens StarterPlayground.unity." />
+                            <ui:Button name="guide-btn-reset-playground" class="btn-secondary" text="Reset to Clean Default" style="display: none;" tooltip="Re-imports a fresh pristine copy of Starter Playground and opens StarterPlayground.unity." />
+                        </ui:VisualElement>
+                        <ui:Label name="guide-label-playground-status" text="" class="help-text" style="display: none; margin-top: 6px; margin-bottom: 0;" />
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="card">
+                        <ui:Label text="Window Tabs &amp; Right-Click GameObject Menus" class="card-header" style="margin-bottom: 10px;" />
+
+                        <ui:VisualElement class="guide-step-row">
+                            <ui:VisualElement class="guide-step-left">
+                                <ui:Label text="1" class="guide-step-badge" />
+                                <ui:VisualElement class="guide-step-body">
+                                    <ui:Label text="2D Doctor" class="guide-step-title" />
+                                    <ui:Label text="Deterministic checks with inline How to fix insights, Locate Script highlighting, 1-click safe fixes, and Copy Report." class="guide-step-desc" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Button name="guide-btn-doctor-a" class="btn-secondary guide-open-btn" text="Open →" tooltip="Open 2D Doctor." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="guide-step-row">
+                            <ui:VisualElement class="guide-step-left">
+                                <ui:Label text="2" class="guide-step-badge" />
+                                <ui:VisualElement class="guide-step-body">
+                                    <ui:Label text="Asset Studio" class="guide-step-title" />
+                                    <ui:Label text="PNG/JPG import, optional flood-fill BG removal, SpriteID-preserving re-slice, and lossless in-place clip builder." class="guide-step-desc" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Button name="guide-btn-studio" class="btn-secondary guide-open-btn" text="Open →" tooltip="Open Asset Studio." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="guide-step-row">
+                            <ui:VisualElement class="guide-step-left">
+                                <ui:Label text="3" class="guide-step-badge" />
+                                <ui:VisualElement class="guide-step-body">
+                                    <ui:Label text="Play-Mode Tweaks" class="guide-step-title" />
+                                    <ui:Label text="GlobalObjectId-keyed tweak saver, non-dirtying Test at Camera, exact Jump Arc, and Fast Play Mode toggle." class="guide-step-desc" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                            <ui:Button name="guide-btn-physics" class="btn-secondary guide-open-btn" text="Open →" tooltip="Open Play-Mode Tweaks." />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="guide-step-row" style="margin-bottom: 0;">
+                            <ui:VisualElement class="guide-step-left">
+                                <ui:Label text="4" class="guide-step-badge" />
+                                <ui:VisualElement class="guide-step-body">
+                                    <ui:Label text="Right-Click GameObject -&gt; Kickstart2D" class="guide-step-title" />
+                                    <ui:Label text="Right-click any GameObject (or Hierarchy) for Recipes (Solid Ground, One-Way Ledge, Hero, Trigger Zone), Collider Fit, Drop to Ground, Flatten 2D Drift, Snap to Grid, and Multi-Align." class="guide-step-desc" />
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:VisualElement class="guide-confidence-strip">
+                        <ui:VisualElement class="guide-confidence-pill">
+                            <ui:Label text="Read-Only on Code" class="guide-pill-title" />
+                            <ui:Label text="Never edits .cs files or launches external tools." class="guide-pill-sub" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="guide-confidence-pill">
+                            <ui:Label text="Undo-Safe &amp; Local" class="guide-pill-title" />
+                            <ui:Label text="Scene fixes support Ctrl+Z • zero network or telemetry." class="guide-pill-sub" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="guide-confidence-pill">
+                            <ui:Label text="0 KB Build Overhead" class="guide-pill-title" />
+                            <ui:Label text="Editor tools strip out automatically on build." class="guide-pill-sub" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <ui:Label name="guide-footer-credit" text="Kickstart2D v1.0.0 • MIT License • by lonesomecipherdev" class="guide-footer-credit" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+
+            <!-- Persistent 26px Bottom Status / Action Toast Bar -->
+            <ui:VisualElement name="bottom-toast-bar" class="bottom-toast-bar">
+                <ui:VisualElement class="bottom-toast-left">
+                    <ui:VisualElement name="toast-dot" class="toast-dot" />
+                    <ui:Label name="toast-message" text="Ready • Hover any control for details" class="toast-message" />
+                </ui:VisualElement>
+                <ui:Label name="toast-sync-time" text="--:--:--" class="toast-sync-time" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

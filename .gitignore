@@ -1,0 +1,15 @@
+.DS_Store
+*.DS_Store
+Thumbs.db
+*.user
+*.csproj
+*.sln
+*.tmp
+Temp/
+Temp.meta
+Library/
+Library.meta
+Logs/
+Logs.meta
+obj/
+obj.meta

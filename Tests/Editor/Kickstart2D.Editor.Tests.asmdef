@@ -1,0 +1,25 @@
+{
+    "name": "Kickstart2D.Editor.Tests",
+    "rootNamespace": "LonesomeCipher.Kickstart2D.Editor.Tests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner",
+        "LonesomeCipher.Kickstart2D.Editor",
+        "LonesomeCipher.Kickstart2D.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
