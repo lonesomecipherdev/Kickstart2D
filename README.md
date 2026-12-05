@@ -1,14 +1,27 @@
-# Kickstart2D
+<p align="center">
+  <a href="https://lonesomecipherdev.github.io/Kickstart2D/">
+    <img src="https://raw.githubusercontent.com/lonesomecipherdev/Kickstart2D/gh-pages/assets/cover.png" alt="Kickstart2D" width="600" />
+  </a>
+</p>
 
-**An open-source Unity 6 (`6000.0+`) 2D diagnostics and daily workflow toolkit.**
+<p align="center">
+  A lightweight Unity 6 2D toolkit with 2D Doctor diagnostics &amp; Markdown reports, Fast Play Mode readiness, Asset Studio slicing &amp; lossless animations, persistent Play-Mode tweaks, and native 2D menus.
+</p>
 
-Kickstart2D catches common Unity 6 2D pitfalls without editing your C# files, streamlines sprite-sheet slicing and animation updates in-place, lets you keep Play-Mode tweaks permanently, and keeps daily scene utilities cleanly inside Unity's native right-click menus—with **0 KB** of editor overhead in exported builds.
+<p align="center">
+  <a href="https://openupm.com/packages/com.lonesomecipherdev.kickstart2d/"><img src="https://img.shields.io/npm/v/com.lonesomecipherdev.kickstart2d?label=openupm&registry_uri=https://package.openupm.com" alt="OpenUPM" /></a>
+  <img src="https://img.shields.io/badge/Unity-6000.0%2B-111111?logo=unity" alt="Unity 6" />
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-6b8f71" alt="MIT License" /></a>
+</p>
 
-- **Website:** [https://lonesomecipherdev.github.io/Kickstart2D/](https://lonesomecipherdev.github.io/Kickstart2D/)
-- **Unity Version:** Unity 6 (`6000.0+`)
-- **Package ID:** `com.lonesomecipherdev.kickstart2d`
-- **License:** MIT
+<p align="center">
+  <a href="https://lonesomecipherdev.github.io/Kickstart2D/">Website</a> &middot;
+  <a href="https://openupm.com/packages/com.lonesomecipherdev.kickstart2d/">OpenUPM</a> &middot;
+  <a href="CHANGELOG.md">Changelog</a> &middot;
+  <a href="https://github.com/lonesomecipherdev/Kickstart2D/issues">Issues</a>
+</p>
 
+---
 ---
 
 ## Install via Unity Package Manager (UPM)
