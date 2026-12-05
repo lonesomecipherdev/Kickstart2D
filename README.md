@@ -22,7 +22,6 @@
 </p>
 
 ---
----
 
 ## Install via Unity Package Manager (UPM)
 
