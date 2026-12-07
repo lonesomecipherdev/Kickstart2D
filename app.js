@@ -28,7 +28,7 @@
      ===================================================================== */
   const featureData = {
     overview: {
-      tag: 'TAB 01 • OVERVIEW',
+      tag: 'Live Telemetry • Honest Scoring',
       title: 'Instant setup health & live 2D scene metrics',
       desc: "See your project's real technical health at a glance—backed by 26 deterministic Unity 6 checks, transparent ignored-issue tracking, and live scene telemetry.",
       frameLabel: 'Kickstart2D — Overview',
@@ -39,7 +39,7 @@
       ]
     },
     doctor: {
-      tag: 'TAB 02 • 2D DOCTOR',
+      tag: '26 Deterministic Checks • Read-Only on .cs',
       title: 'Catch 26 real Unity 6 2D bugs without noise',
       desc: 'Deterministic scene, prefab, project, and read-only C# diagnostics with 1-click Undo-safe fixes, inline How to fix hints, and clean Markdown reports.',
       frameLabel: 'Kickstart2D — 2D Doctor',
@@ -50,7 +50,7 @@
       ]
     },
     assets: {
-      tag: 'TAB 03 • ASSET STUDIO',
+      tag: 'SpriteID-Preserving • Lossless In-Place',
       title: 'Import, key, slice & animate characters in-place',
       desc: 'Turn raw PNG/JPG sprite sheets into properly scaled Unity animations without breaking SpriteIDs, clip GUIDs, or existing Animator transitions.',
       frameLabel: 'Kickstart2D — Asset Studio',
@@ -61,7 +61,7 @@
       ]
     },
     tweaks: {
-      tag: 'TAB 04 • PLAY-MODE TWEAKS',
+      tag: 'GlobalObjectId • Fast Play Mode',
       title: 'Keep Play-Mode tweaks & skip Domain Reloads',
       desc: 'Tune movement live while playing, test anywhere without dirtying your scene, inspect exact Box2D jump arcs, and toggle Fast Play Mode safely.',
       frameLabel: 'Kickstart2D — Play-Mode Tweaks',
@@ -72,7 +72,7 @@
       ]
     },
     utilities: {
-      tag: 'UTILITIES & SAMPLE • HIERARCHY MENUS',
+      tag: 'Native Hierarchy Menus • UPM Sample',
       title: 'Right-click scene utilities & an opt-in playground',
       desc: 'No floating overlay boxes blocking your Scene View. Daily 2D utilities live cleanly under the GameObject → Kickstart2D menu, paired with an opt-in 4-Zone Starter Playground.',
       frameLabel: 'Kickstart2D — Quick Guide & Utilities',
@@ -143,10 +143,42 @@
   });
 
   /* =====================================================================
-     4. COPY UPM GIT URL (CLIPBOARD API + EXEC COMMAND FALLBACK)
+     4. COPY UPM GIT URL / OPENUPM CLI SWITCHER
      ===================================================================== */
+  const installMethods = {
+    git: {
+      steps: [
+        'Open <strong class="text-white">Window → Package Manager</strong> inside your Unity 6 project.',
+        'Click <strong class="text-white">+ → Install package from git URL…</strong> in the top-left corner.',
+        'Paste the URL below, then open <strong class="text-white">Tools → Kickstart2D</strong>.'
+      ],
+      command: 'https://github.com/lonesomecipherdev/Kickstart2D.git',
+      btnLabel: 'Copy Git URL',
+      copiedText: '✓ Copied UPM Git URL to clipboard'
+    },
+    openupm: {
+      steps: [
+        'Open a terminal inside your <strong class="text-white">Unity 6 project root</strong> folder.',
+        'Run the <strong class="text-white">OpenUPM CLI</strong> command below to add the scoped registry.',
+        'Let Unity import the package, then open <strong class="text-white">Tools → Kickstart2D</strong>.'
+      ],
+      command: 'openupm add com.lonesomecipherdev.kickstart2d',
+      btnLabel: 'Copy Command',
+      copiedText: '✓ Copied OpenUPM command to clipboard'
+    }
+  };
+
+  let activeInstallMethod = 'git';
+  const installToggle = document.getElementById('install-toggle');
+  const installTabs = document.querySelectorAll('.install-tab');
+  const installStepEls = [
+    document.getElementById('install-step-1'),
+    document.getElementById('install-step-2'),
+    document.getElementById('install-step-3')
+  ];
   const copyBtn = document.getElementById('btn-copy-upm');
   const copyFeedback = document.getElementById('copy-feedback');
+  const installHint = document.getElementById('install-hint');
   const upmUrlEl = document.getElementById('upm-git-url');
   let copyTimer = null;
 
@@ -162,6 +194,36 @@
     document.body.removeChild(helper);
   }
 
+  function resetCopyFeedback() {
+    clearTimeout(copyTimer);
+    if (copyBtn) copyBtn.textContent = installMethods[activeInstallMethod].btnLabel;
+    if (copyFeedback) copyFeedback.classList.add('hidden');
+    if (installHint) installHint.classList.remove('hidden');
+  }
+
+  function selectInstallMethod(key) {
+    const data = installMethods[key];
+    if (!data) return;
+    activeInstallMethod = key;
+
+    if (installToggle) installToggle.dataset.active = key;
+    installTabs.forEach(tab => {
+      const isMatch = tab.dataset.install === key;
+      tab.classList.toggle('active', isMatch);
+      tab.setAttribute('aria-selected', String(isMatch));
+    });
+
+    installStepEls.forEach((el, idx) => {
+      if (el && data.steps[idx]) el.innerHTML = data.steps[idx];
+    });
+    if (upmUrlEl) upmUrlEl.textContent = data.command;
+    resetCopyFeedback();
+  }
+
+  installTabs.forEach(tab => {
+    tab.addEventListener('click', () => selectInstallMethod(tab.dataset.install));
+  });
+
   if (copyBtn && upmUrlEl) {
     copyBtn.addEventListener('click', () => {
       const text = upmUrlEl.textContent.trim();
@@ -172,12 +234,13 @@
       }
 
       copyBtn.textContent = 'Copied ✓';
-      if (copyFeedback) copyFeedback.style.opacity = '1';
+      if (installHint) installHint.classList.add('hidden');
+      if (copyFeedback) {
+        copyFeedback.textContent = installMethods[activeInstallMethod].copiedText;
+        copyFeedback.classList.remove('hidden');
+      }
       clearTimeout(copyTimer);
-      copyTimer = setTimeout(() => {
-        copyBtn.textContent = 'Copy Git URL';
-        if (copyFeedback) copyFeedback.style.opacity = '0';
-      }, 2200);
+      copyTimer = setTimeout(resetCopyFeedback, 2200);
     });
   }
 
