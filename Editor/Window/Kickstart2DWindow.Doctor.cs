@@ -251,7 +251,14 @@ namespace LonesomeCipher.Kickstart2D.Editor
                     continue;
                 }
                 shown++;
-                _containerDoctorIssues.Add(BuildFindingCard(f));
+                try
+                {
+                    _containerDoctorIssues.Add(BuildFindingCard(f));
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[Kickstart2D] Failed to render finding '{f?.Title}': {ex.Message}");
+                }
             }
 
             if (shown == 0)
@@ -372,7 +379,16 @@ namespace LonesomeCipher.Kickstart2D.Editor
                 previewBox = new VisualElement();
                 previewBox.AddToClassList("doctor-preview-box");
                 previewBox.style.display = _expandedPreviewFindingIds.Contains(f.Id) ? DisplayStyle.Flex : DisplayStyle.None;
-                previewBox.Add(new Label(f.Fix.Preview(f)) { style = { whiteSpace = WhiteSpace.Normal } });
+                string previewText;
+                try
+                {
+                    previewText = f.Fix.Preview(f);
+                }
+                catch (Exception ex)
+                {
+                    previewText = $"Preview unavailable ({ex.GetType().Name}).";
+                }
+                previewBox.Add(new Label(previewText) { style = { whiteSpace = WhiteSpace.Normal } });
 
                 var previewBtn = new Button(() =>
                 {

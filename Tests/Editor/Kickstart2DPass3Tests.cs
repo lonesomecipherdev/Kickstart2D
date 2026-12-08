@@ -70,7 +70,7 @@ namespace LonesomeCipher.Kickstart2D.Editor.Tests
         {
             var pkg = UnityEditor.PackageManager.PackageInfo.FindForAssetPath("Packages/com.lonesomecipherdev.kickstart2d/package.json");
             Assert.IsNotNull(pkg, "PackageInfo for com.lonesomecipherdev.kickstart2d must resolve.");
-            Assert.AreEqual("1.0.0", pkg.version);
+            Assert.AreEqual("1.0.1", pkg.version);
 
             string jsonPath = Path.Combine(pkg.resolvedPath, "package.json");
             Assert.IsTrue(File.Exists(jsonPath));

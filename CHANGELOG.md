@@ -4,6 +4,12 @@ All notable changes to **Kickstart2D** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-08
+
+### Fixed
+- **2D Doctor (Project Scope):** Fixed a `MissingReferenceException` in `MissingScriptsCheck` (`Fix.Preview`) when scanning unloaded `.unity` scenes, which previously aborted `RenderDoctorIssues()` and hid Project-scope findings while keeping the `Passed Checks` foldout stale.
+- **2D Doctor (Project Scope Fixes & UI Resilience):** Added safe unloaded-scene path resolution for `MissingScriptsCheck` fixes and guarded `BuildFindingCard` / `Fix.Preview` rendering so one faulty finding cannot blank the diagnostics list.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added

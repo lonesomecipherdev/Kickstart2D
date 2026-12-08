@@ -10,7 +10,7 @@
                             <ui:Label text="KICKSTART" class="nav-logo-title" />
                             <ui:Label text=" 2D" class="nav-logo-title nav-logo-title-green" />
                         </ui:VisualElement>
-                        <ui:Label text="v1.0.0 • UPM" class="nav-logo-badge" />
+                        <ui:Label text="v1.0.1 • UPM" class="nav-logo-badge" />
                     </ui:VisualElement>
                 </ui:VisualElement>
 
@@ -517,7 +517,7 @@
                         </ui:VisualElement>
                     </ui:VisualElement>
 
-                    <ui:Label name="guide-footer-credit" text="Kickstart2D v1.0.0 • MIT License • by lonesomecipherdev" class="guide-footer-credit" />
+                    <ui:Label name="guide-footer-credit" text="Kickstart2D v1.0.1 • MIT License • by lonesomecipherdev" class="guide-footer-credit" />
                 </ui:VisualElement>
             </ui:ScrollView>
 

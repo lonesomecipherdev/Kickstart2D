@@ -240,13 +240,15 @@ namespace LonesomeCipher.Kickstart2D.Editor
 
         private static Finding BuildFinding(GameObject go, int count, string assetPath)
         {
+            string goName = go != null ? go.name : "<Object>";
+            string relSubPath = go != null ? ScanContext.GetTransformPath(go.transform) : string.Empty;
             string key = string.IsNullOrEmpty(assetPath)
                 ? ScanContext.GetStableObjectKey(go)
-                : $"{assetPath}::{ScanContext.GetTransformPath(go.transform)}";
+                : $"{assetPath}::{relSubPath}";
 
             string where = string.IsNullOrEmpty(assetPath)
-                ? $"GameObject '{go.name}'"
-                : $"'{go.name}' in '{assetPath}'";
+                ? $"GameObject '{goName}'"
+                : $"'{goName}' in '{assetPath}'";
 
             return new Finding
             {
@@ -263,22 +265,19 @@ namespace LonesomeCipher.Kickstart2D.Editor
                 IgnoreKey = key,
                 Fix = new DelegateFix(
                     FixSafety.Review,
-                    f => $"Remove {count} missing script component(s) from '{go.name}'.",
+                    f => $"Remove {count} missing script component(s) from '{goName}'.",
                     f =>
                     {
-                        if (go == null) return false;
                         if (!string.IsNullOrEmpty(assetPath) && assetPath.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
                         {
                             if (!ScanContext.IsTargetEditable(AssetDatabase.LoadAssetAtPath<GameObject>(assetPath), out _))
                             {
                                 return false;
                             }
-                            string relSubPath = ScanContext.GetTransformPath(go.transform);
                             GameObject contents = PrefabUtility.LoadPrefabContents(assetPath);
                             try
                             {
-                                int slash = relSubPath.IndexOf('/');
-                                Transform targetT = slash >= 0 ? contents.transform.Find(relSubPath.Substring(slash + 1)) : contents.transform;
+                                Transform targetT = FindTransformByPath(contents.transform, relSubPath);
                                 if (targetT == null) return false;
                                 int removed = GameObjectUtility.RemoveMonoBehavioursWithMissingScript(targetT.gameObject);
                                 if (removed <= 0) return false;
@@ -291,6 +290,45 @@ namespace LonesomeCipher.Kickstart2D.Editor
                             }
                         }
 
+                        if (!string.IsNullOrEmpty(assetPath) && assetPath.EndsWith(".unity", StringComparison.OrdinalIgnoreCase))
+                        {
+                            Scene existing = SceneManager.GetSceneByPath(assetPath);
+                            bool openedHere = false;
+                            Scene targetScene = existing;
+                            if (!existing.isLoaded && !Application.isPlaying)
+                            {
+                                targetScene = EditorSceneManager.OpenScene(assetPath, OpenSceneMode.Additive);
+                                openedHere = targetScene.IsValid() && targetScene.isLoaded;
+                            }
+                            try
+                            {
+                                if (!targetScene.IsValid() || !targetScene.isLoaded) return false;
+                                GameObject targetGo = FindGameObjectInSceneByPath(targetScene, relSubPath);
+                                if (targetGo == null || !ScanContext.IsTargetEditable(targetGo, out _)) return false;
+                                if (!openedHere) Undo.RegisterCompleteObjectUndo(targetGo, "Remove Missing Scripts");
+                                int removedInScene = GameObjectUtility.RemoveMonoBehavioursWithMissingScript(targetGo);
+                                if (removedInScene <= 0) return false;
+                                if (openedHere)
+                                {
+                                    EditorSceneManager.MarkSceneDirty(targetScene);
+                                    EditorSceneManager.SaveScene(targetScene);
+                                }
+                                else
+                                {
+                                    EditorUtility.SetDirty(targetGo);
+                                }
+                                return true;
+                            }
+                            finally
+                            {
+                                if (openedHere)
+                                {
+                                    EditorSceneManager.CloseScene(targetScene, true);
+                                }
+                            }
+                        }
+
+                        if (go == null) return false;
                         if (!ScanContext.IsTargetEditable(go, out _)) return false;
                         Undo.RegisterCompleteObjectUndo(go, "Remove Missing Scripts");
                         int removedCount = GameObjectUtility.RemoveMonoBehavioursWithMissingScript(go);
@@ -302,6 +340,33 @@ namespace LonesomeCipher.Kickstart2D.Editor
                         return false;
                     })
             };
+        }
+
+        private static Transform FindTransformByPath(Transform root, string transformPath)
+        {
+            if (root == null) return null;
+            if (string.IsNullOrEmpty(transformPath)) return root;
+            int slash = transformPath.IndexOf('/');
+            return slash >= 0 ? root.Find(transformPath.Substring(slash + 1)) : root;
+        }
+
+        private static GameObject FindGameObjectInSceneByPath(Scene scene, string transformPath)
+        {
+            if (!scene.IsValid() || !scene.isLoaded || string.IsNullOrEmpty(transformPath)) return null;
+            var roots = scene.GetRootGameObjects();
+            int slash = transformPath.IndexOf('/');
+            string rootName = slash >= 0 ? transformPath.Substring(0, slash) : transformPath;
+            string subPath = slash >= 0 ? transformPath.Substring(slash + 1) : string.Empty;
+
+            for (int i = 0; i < roots.Length; i++)
+            {
+                GameObject r = roots[i];
+                if (r == null || !string.Equals(r.name, rootName, StringComparison.Ordinal)) continue;
+                if (string.IsNullOrEmpty(subPath)) return r;
+                Transform found = r.transform.Find(subPath);
+                if (found != null) return found.gameObject;
+            }
+            return null;
         }
     }
 

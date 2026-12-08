@@ -1260,5 +1260,27 @@ public class FixedInputSample : MonoBehaviour
             Assert.AreEqual(2, zFindings[0].TargetObjects.Length);
             StringAssert.StartsWith("Tip:", zFindings[0].HowToFix);
         }
+
+        [Test]
+        public void ProjectScope_FixPreviews_DoNotThrow_WhenSceneObjectsAreUnloaded()
+        {
+            ScanResult projectScan = DiagnosticRunner.RunScan(
+                ScanScope.Project,
+                includeExperimental: true,
+                overrideCompilerMessages: Array.Empty<CompilerMessageRecord>(),
+                recordAsLast: false);
+
+            Assert.IsNotNull(projectScan);
+            Assert.IsTrue(projectScan.HasValidTarget);
+            foreach (Finding f in projectScan.Findings)
+            {
+                if (f.Fix != null)
+                {
+                    Assert.DoesNotThrow(
+                        () => _ = f.Fix.Preview(f),
+                        $"Fix.Preview threw for finding [{f.CheckId}] '{f.Title}'.");
+                }
+            }
+        }
     }
 }

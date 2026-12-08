@@ -1,6 +1,6 @@
 {
   "name": "com.lonesomecipherdev.kickstart2d",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "Kickstart2D",
   "description": "A lightweight, Undo-safe Unity 6 2D workflow toolkit delivering 2D Doctor diagnostics with PII-free Markdown Copy Report, Fast Play Mode readiness, Asset Studio slicing and lossless clip rebuilding, Play-Mode tweaks persistence, and native GameObject 2D menus.",
   "unity": "6000.0",
